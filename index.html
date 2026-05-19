@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Permintaan Maaf buat lita</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #000;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 560px;
+            width: 90%;
+            padding: 50px 40px;
+            background: #fff;
+            border-radius: 12px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .heart-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .heart {
+            font-size: 48px;
+            display: inline-block;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.2); }
+            50% { transform: scale(1); }
+        }
+
+        h1 {
+            font-size: 36px;
+            color: #111;
+            margin-bottom: 8px;
+            font-weight: 300;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 35px;
+            text-align: center;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .divider {
+            width: 60px;
+            height: 1px;
+            background: #ff4b7d;
+            margin: 25px auto;
+        }
+
+        .message {
+            font-size: 15px;
+            line-height: 1.9;
+            color: #444;
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+
+        .reasons {
+            margin: 30px 0;
+            padding: 20px 25px;
+            border-left: 2px solid #ff4b7d;
+            background: #f9f9f9;
+        }
+
+        .reasons h3 {
+            font-size: 11px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            font-weight: normal;
+        }
+
+        .reasons ul {
+            list-style: none;
+        }
+
+        .reasons li {
+            font-size: 14px;
+            color: #444;
+            margin-bottom: 8px;
+            padding-left: 18px;
+            position: relative;
+        }
+
+        .reasons li:before {
+            content: "♡";
+            position: absolute;
+            left: 0;
+            color: #ff4b7d;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 35px;
+        }
+
+        button {
+            flex: 1;
+            padding: 13px 18px;
+            border: none;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'Inter', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .btn-accept {
+            background: #ff4b7d;
+            color: #fff;
+        }
+
+        .btn-accept:hover {
+            background: #ff2e5f;
+            transform: translateY(-2px);
+        }
+
+        .btn-reject {
+            background: transparent;
+            color: #111;
+            border: 1px solid #ccc;
+            position: fixed;
+            transition: none;
+        }
+
+        .btn-reject:hover {
+            border-color: #999;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #111;
+            border: 1px solid #222;
+            padding: 45px;
+            border-radius: 8px;
+            max-width: 480px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 18px;
+            right: 22px;
+            font-size: 24px;
+            color: #666;
+            cursor: pointer;
+            background: none;
+            border: none;
+            width: auto;
+            padding: 0;
+            transition: color 0.2s;
+            flex: none;
+        }
+
+        .close-btn:hover {
+            color: #fff;
+        }
+
+        .modal-content h2 {
+            color: #fff;
+            margin-bottom: 20px;
+            font-size: 22px;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        .modal-content p {
+            color: #bbb;
+            line-height: 1.8;
+            margin-bottom: 14px;
+            font-size: 15px;
+        }
+
+        /* Success message */
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 25px;
+            background: #fff5f8;
+            border: 1px solid #ffd6e5;
+            border-radius: 6px;
+            margin-top: 20px;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .success-message h3 {
+            color: #ff4b7d;
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .success-message p {
+            color: #888;
+            font-size: 14px;
+        }
+
+        /* Floating hearts */
+        @keyframes floatingHeart {
+            0% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 0; transform: translateY(-80px); }
+        }
+
+        .floating-heart {
+            position: fixed;
+            font-size: 20px;
+            pointer-events: none;
+            animation: floatingHeart 2s ease-out forwards;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                width: 92%;
+                padding: 50px 40px;
+                border-radius: 12px;
+            }
+
+            h1 { font-size: 36px; }
+
+            .subtitle { font-size: 13px; }
+
+            .message { font-size: 15px; }
+
+            .reasons { padding: 20px 25px; }
+
+            .reasons li { font-size: 14px; }
+
+            .actions {
+                flex-direction: row;
+                gap: 12px;
+            }
+
+            button {
+                font-size: 12px;
+                padding: 13px 18px;
+            }
+
+            .modal-content { padding: 45px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="heart-container">
+            <div class="heart">💕</div>
+        </div>
+
+        <h1>Aku Minta Maaf</h1>
+        <p class="subtitle">yaaa cantikkk</p>
+
+        <div class="divider"></div>
+
+        <p class="message">
+            aku salah soal ketawa depan cewe sama ga ngabarin kamu, aku juga minta maaf yaa cintaa kalo jarang ngajakin kamu ketemuu, ak bukanya gamau tapi aku gaada uang. pliss ya bby aku minta maaf
+        </p>
+
+        <div class="reasons">
+            <h3>Alasan harus maafin aku</h3>
+            <ul>
+                <li>aku baik</li>
+                <li>ak it dunia kamu </li>
+                <li>aku ganteng (rugi cuekin orang ganteng)</li>
+                <li>nanti gadapet baiknya ak kalo km cuekin</li>
+            </ul>
+        </div>
+
+        <p class="message">
+           plisss yaa cintaaa maafin akuuuu, ak cape tiap hariii di giniin terus,AKUUUUU MINTAAA MAAFFF YAA CINTAA 
+        </p>
+
+        <div class="divider"></div>
+
+       
+
+        <div class="success-message" id="successMsg">
+            <h3>Terima Kasih cintaaa ♡</h3>
+            <p>Aku berjanji akan terus berusaha menjadi lebih baik untukmu.</p>
+        </div>
+    </div>
+
+    
+
+    <script>
+        function openModal() {
+            document.getElementById('modal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+        }
+
+        function showSuccess() {
+            const successMsg = document.getElementById('successMsg');
+            successMsg.classList.add('show');
+
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'floating-heart';
+                    heart.innerHTML = '💕';
+                    heart.style.left = Math.random() * 80 + 10 + '%';
+                    heart.style.top = '50%';
+                    document.body.appendChild(heart);
+                    setTimeout(() => heart.remove(), 2000);
+                }, i * 120);
+            }
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('modal');
+            if (event.target === modal) closeModal();
+        }
+    </script>
+</body>
+</html>
